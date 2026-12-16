@@ -1,0 +1,194 @@
+---
+title: "Online Supplement to \"How Much Is Spent on Veterans in the United States?\""
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+    theme: cosmo
+  pdf:
+    documentclass: article
+    classoption:
+      - 12pt
+    number-sections: true
+    include-in-header:
+      text: |
+        \renewcommand{\thetable}{S\arabic{table}}
+        \renewcommand{\thefigure}{S\arabic{figure}}
+        \usepackage{pdflscape}
+        \usepackage[pass]{geometry}
+bibliography: references.bib
+csl: https://www.zotero.org/styles/elsevier-harvard
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+# Data Availability
+
+The supplement focuses on describing the construction of the dataset, including cases when data were not available and assumptions for extrapolation. However, code for constructing the datasets are available at the link below. Only data gathered from VA's DaVINCI system are not publicly available. \< Link to github data and code available upon publication \>
+
+# VA spending
+
+VA spending is assembled in two periods. From fiscal year 2008 onward, we use the annual VA Budget Submission, published by the VA's Office of Budget each spring, which reports actual outlays for the completed fiscal year preceding the request year alongside the budget-year estimate.[^1] We use only the actual-outlay columns from each successive submission, so that every value in our 2008--2024 window reflects realized rather than requested spending for the current year (2025 is still an estimate from the FY26 budget at the time of writing). The VA Budget Submission decomposes total outlays into three categories that we carry directly: (i) VA health (VHA), the "Total Medical Care Obligations by Account Category" line, which captures all spending administered by the Veterans Health Administration including direct VA care, the Community Care program, medical research, and capital; (ii) VA benefits, the "Veterans Benefits: Direct Payments" line, which captures the cash-transfer programs administered by the Veterans Benefits Administration, disability compensation and pension, education, vocational rehabilitation, life insurance, and home-loan administration; and (iii) VA other, computed as the residual between the total VA budget and the sum of (i) and (ii), which captures the National Cemetery Administration, departmental administration, the Office of Inspector General, and other smaller line items.
+
+[^1]: Submissions are archived at <https://department.va.gov/administrations-and-offices/management/budget/>.
+
+For 1962--2007, we use the historical VA spending series compiled in CRS Report RS22897 [@panangala2013va], which provides VA total budget authority in nominal dollars annually back to 1940. Budget authority is the amount VA is legally permitted to obligate in a year, which can differ in timing from outlays, the amount actually spent. The CRS series does not provide the three-way component breakdown, so we take it from the OMB Historical Tables (Table 3.2, function 700), which report outlays by subfunction for every year from 1962. VA health is subfunction 703 (hospital and medical care for veterans), VA benefits is subfunctions 701 and 702 (income security; education, training, and rehabilitation), and VA other is subfunctions 704 and 705 (housing; other benefits and services). In each year we apply the OMB shares to the CRS total, so the three components sum exactly to the CRS total.
+
+Two other sources report a comparable breakdown: CBO Publication 59475, from 1980 [@cbo2023va], and the VA's annual Geographic Distribution of VA Expenditures (GDX) report (https://www.va.gov/vetdata/expenditures.asp), from 2002. The sources do not define benefits identically. OMB benefits (subfunctions 701 and 702) include veterans' life insurance, whereas GDX benefits (compensation and pension plus education) exclude it. GDX reports insurance separately, so it falls in GDX "other."
+
+All of these sources are retained in the underlying data for interested users. @fig-va-omb shows how the choice of source affects the VA series. Panel (a) compares the VA total used in the analysis with OMB function 700 outlays in every year from 1962 to 2024. The two series are within 5 percent of each other in 53 of 63 years. The largest differences reflect differences in timing between when funds are appropriated and when they are spent. Panel (b) compares the VA health share used in the analysis with the shares reported by OMB, CBO, and GDX. Before 2008 the analysis uses the OMB shares, so those two lines coincide. The CBO health share differs from the OMB share by an average of 0.9 percentage points over 1980--2007, and the GDX share by an average of 2.2 percentage points over 2002--2007. From 2008 onward, the OMB shares differ from those in the VA budget submissions by an average of about 2.5 percentage points, in large part because OMB reports housing benefits net of loan-program receipts, includes insurance and burial in benefits, and reports health spending net of collections.
+
+```{r}
+#| label: setup-va-omb
+#| include: false
+DATA_PATH     <- "../data/combined.csv"
+ANALYSIS_PATH <- "R/analysis.R"
+source("R/fig_va_omb_compare.R")
+```
+
+```{r}
+#| label: fig-va-omb
+#| fig-cap: "Sensitivity of the VA series to the choice of source. Panel (a): real VA spending (CPI-U, 2025 dollars). Panel (b): VA health spending as a share of VA spending."
+#| fig-width: 7.5
+#| fig-height: 4.6
+print(fig_va_omb)
+```
+
+# DoD retiree health
+
+DoD spending on retiree health care is defined as total Defense Department health expenditure attributable to the military-retiree population --- retirees and their families, dependents, and survivors across all ages --- and is assembled from two structural components of the Military Health System. The first is care for beneficiaries under age 65, delivered at military treatment facilities and through the civilian-sector purchased-care programs known as CHAMPUS and, from 1994, TRICARE. Spending on this component is drawn from the VA--DoD DaVINCI platform, separately for retirees and for the dependents and survivors of retirees. This platform includes individuals whether or not they enroll with VHA and includes actual costs paid by the Military Health System. The second is care for Medicare-eligible beneficiaries aged 65 and older, provided through TRICARE For Life and financed by the Medicare-Eligible Retiree Health Care Fund (MERHCF). All values are expressed in billions of current dollars, and the series spans fiscal years 1967 --- the first year of CHAMPUS spending --- through 2025.
+
+The under-65 retiree and dependent components are observed directly in the DaVINCI data system for fiscal years 2005 through 2021 and estimated for other years by scaling the Defense Health Program (DHP) appropriation reported in OMB Historical Table 15.1. More recent DaVINCI data are missing due to the rollout of a new electronic health record in the MHS. For 1980 through 2004 we anchor each series to its 2005 ratio of DaVINCI spending to DHP outlays. For 2022 through 2025, we apply the average ratio observed in 2019 and 2021. For 1967 through 1979, which predate the DHP series, retiree spending is interpolated from early CHAMPUS expenditure scaled by the retiree population share (DoD Office of the Actuary), and dependent spending is scaled from the retiree estimate using the 2005 dependent-to-retiree ratio.
+
+The Medicare-eligible component uses outlays from the Medicare-Eligible Retiree Health Care Fund (MERHCF), which began paying for the care of Medicare-eligible beneficiaries in fiscal year 2003. We use outlays from the fund rather than the accrual contributions paid into it. Actual outlays are observed only for fiscal years 2003--2010, from Table 2 of the Congressional Budget Office's 2020 review of MERHCF spending. For 2015 we use the approximately \$10 billion in fund outlays reported in a 2016 CBO budget option, and we interpolate linearly between 2010 and 2015. For 2016--2021 we grow the 2015 value at two percent per year. For 2022--2025 we use CBO's baseline projections of fund outlays for TRICARE For Life and the Uniformed Services Family Health Plan, and we compare recent values with current reporting (CRS In Focus IF12660). Before 2003, care for Medicare-eligible beneficiaries was financed through annual Military Health System appropriations, and we do not estimate it separately.
+
+# DoD military retirement
+
+DoD military retirement outlays are taken from Table 11.3 of the Historical Tables of the U.S. Budget, "Outlays for Payments for Individuals by Category and Major Program: 1940--2024," under the line item "Military Retirement" within the broader category of federal payments for individuals (https://www.whitehouse.gov/omb/information-resources/budget/historical-tables/). This series reports actual federal outlays in nominal dollars on an annual basis from 1940 forward and is updated each year with the President's Budget release. We use the most recent vintage available at the time of writing. The Military Retirement line in Table 11.3 captures cash retirement payments to military retirees and survivors administered through the Department of Defense Military Retirement Fund (and its pre-1984 pay-as-you-go predecessor), and excludes retiree health spending, which is treated separately above.
+
+# Summary of the federal series
+
+@tbl-sources summarizes, for each federal component, the underlying sources, the accounting measure and dollar units reported by each source, the years observed directly, and the method used to construct the remaining years. All series are recorded by federal fiscal year in nominal dollars and converted to billions before aggregation.
+
+```{=latex}
+\newgeometry{margin=0.8in}
+\begin{landscape}
+\begingroup\footnotesize
+```
+
+| Component | Source(s) | Accounting measure and units | Years observed | Construction of other years |
+|:--------------|:--------------|:--------------|:--------------|:--------------|
+| **Department of Veterans Affairs** |  |  |  |  |
+| VA total, 1962--2007 | CRS Report RS22897, *Veterans Affairs: Historical Budget Authority, FY1940--FY2012*, Table 1 ("Current Dollars") | Budget authority; nominal \$ | 1940--2012 (1962--2007 used) | Replaced by the VA budget series from 2008. |
+| VA total, 2008--2025 | VA annual budget submissions (Budget in Brief or Volume I), column for the completed fiscal year | Budget outlay; nominal \$ | 2008--2024 from the submission published two years later; 2025 from the FY2026 submission (current-year estimate) | None |
+| VA health, 2008--2025 | VA annual budget submissions | VHA budget authority (2008--2025); nominal \$ | 2008--2025 (2025 is an estimate) | None |
+| VA benefits, 2008--2025 | VA annual budget submissions | VBA budget authority (2008--2013); "Veterans Benefits" payment of claims, claims payments, or direct payments (2014--2025); nominal \$ | 2008--2025 (2025 is an estimate) | None |
+| VA other, 2008--2025 | Derived | Residual: VA total minus VA health minus VA benefits | Derived for 2008--2025 | Residual |
+| VA health, benefits, and other, 1962--2007 | OMB Historical Table 3.2, function 700 (health: 703; benefits: 701 + 702, including life insurance; other: 704 + 705). For comparison only: VA Geographic Distribution of Expenditures (GDX) national totals (health: medical care; benefits: compensation and pension plus education, excluding life insurance) and CBO Publication 59475, Figure 2 | OMB: outlays, nominal \$. GDX: expenditures, nominal \$. CBO: VA budget, constant 2024 \$ (GDP price index) | OMB: 1962--2024. GDX: 2002--2024. CBO: 1980--2023 | No source reports components consistent with the CRS total. In every year, the OMB shares are applied to the CRS total. CBO and GDX are not used in the series; they are compared in Figure S1. |
+| **DoD military retirement** |  |  |  |  |
+| Military retirement | OMB Historical Table 11.3, "Military retirement" line (FY2026 Budget); FY2025 from the FY2027 Budget | Outlays (payments for individuals) from the Military Retirement Fund and predecessor; nominal \$ | 1940--2025 | 1976 transition quarter is dropped. |
+| **DoD retiree health** |  |  |  |  |
+| Retirees, under age 65 | VA--DoD DaVINCI extract of Military Health System data (direct and purchased care, U.S.) | Cost of care delivered; nominal \$ | 2005--2021 | 1967--1979: CHAMPUS spending interpolated between spot values (FY1967, FY1980) times the retiree population ratio. 1980--2004: Defense Health Program (DHP) outlays times the retiree population ratio, calibrated to FY2005. 2022--2025: DHP outlays times the average DaVINCI/DHP ratio in FY2019 and FY2021. |
+| Dependents and survivors of retirees, under age 65 | VA--DoD DaVINCI extract | Cost of care delivered; nominal \$ | 2005--2021 | 1967--1979: retiree estimate times the FY2005 dependent-to-retiree ratio (0.167). 1980--2004: DHP outlays times the FY2005 dependent-to-DHP ratio (0.021). 2022--2025: DHP outlays times the average FY2019 and FY2021 ratio (0.034). |
+| Medicare-eligible beneficiaries (TRICARE For Life) | Medicare-Eligible Retiree Health Care Fund (MERHCF): CBO (2020) review of MERHCF spending, Table 2; CBO budget options (2016); CBO baseline projections | Outlays from the fund (not accrual contributions into it); nominal \$ | 2003--2010 | 2011--2014: linear interpolation to the 2015 CBO report. 2016--2021: 2% annual growth from 2015. 2022--2025: CBO baseline projections. Before 2003: no separate series (care was financed through DHP). |
+| Defense Health Program (scaling input) | OMB Historical Tables | Outlays; nominal \$ | 1980--2025 | Used only to scale DaVINCI spending outside 2005--2021. |
+| **Population and prices** |  |  |  |  |
+| Veteran population | U.S. decennial census microdata (IPUMS USA); VA VetPop2023 | Persons | Census: 1960, 1970, 1980, 1990, 2000. VetPop2023: 2000--2023 estimates, 2024--2025 projections | 1962--1999: linear interpolation between census years. 2000--2025: VetPop2023. |
+| Price index | BLS CPI-U, U.S. city average, annual average | Index (1982--84 = 100), rebased to 2025 | 1940--2025 |  |
+
+: Construction of the federal spending series. Years observed are years in which the value used in the series is taken directly from the listed source. All other years are constructed as described in the final column. {#tbl-sources tbl-colwidths="[12,22,19,17,30]"}
+
+```{=latex}
+\endgroup
+\end{landscape}
+\restoregeometry
+```
+
+# State spending
+
+## State veterans agencies
+
+State budgets report veterans spending inconsistently, with some states having a single veterans-agency line and others with a split across agencies. The largest expense, state veterans homes, are often run by separate boards or through enterprise funds. No nationwide tabulation exists after FY2018. We therefore compile FY2024 spending directly from state budget documents and anchor the series at 2024, using the FY2018 compilation by the Institute for Veterans and Military Families (IVMF) to measure growth.
+
+For each of the fifty states we take state veterans agency spending, including state veterans homes, from all fund sources, as reported in executive budget books, legislative fiscal office documents, or agency financial reports. We exclude military and National Guard spending, self-financing veterans home-loan programs, and state reimbursements of local property tax exemptions (which are counted separately below). Most figures are FY2024 actual expenditures; the remainder are enacted appropriations or budgets, with biennial amounts annualized. Two states use adjacent-year proxies (West Virginia, FY2023; Rhode Island, enacted budget). Where state veterans homes are run outside the budget, we add them in. Off-budget home boards in Maine and Tennessee are taken from their audited statements, and homes in six states (Alaska, Hawaii, Montana, New Mexico, New York, and Wyoming) are imputed as the state's VA per diem receipts times the median ratio of home spending to per diem (1.92) among the 25 states where FY2024 home spending is reported separately.
+
+VA pays states a per diem for each eligible veteran cared for in a state veterans home (Assistance Listings 64.014, 64.015, and 64.026). This money is paid from VA's medical care appropriation and is already counted in VA outlays, so we subtract it from the state totals. FY2024 per diem payments to the fifty states were \$1.77 billion [@usaspending_perdiem], leaving \$3.21 billion in net state spending. The subtraction removes only the VA's share of home costs. Among the 25 states with separately reported home spending, per diem covers 42 percent of home costs.
+
+The IVMF dashboard reports FY2018 state veterans agency funding for all fifty states, summing to \$3.73 billion [@ivmf2019]. We use this total as the 2018 level. Its scope is not uniform: some states' entries leave out state homes run by other agencies, and a few include self-financing home-loan programs. Like our FY2024 gross total, the IVMF figures include VA per diem wherever homes are run through the veterans agency. We apply the FY2024 net share (64 percent) of spending on state veterans homes to obtain \$2.40 billion in net 2018 state spending. Years between 2018 and 2024 are interpolated log-linearly (5.0 percent per year), and 2025 is extended at the same rate. Pre-2018 state agency spending is treated as missing.
+
+## Property-tax exemptions
+
+The property-tax exemption component requires bottom-up estimation, since all fifty states and the District of Columbia offer some form of relief to disabled veterans but eligibility rules, exemption amounts, and disability-rating thresholds vary widely and no central tabulation exists. We start with a publicly avaialble list of these rules. Then, for each state $\times$ year $\times$ disability-rating cell over 2015--2025, we estimate annual foregone tax revenue as the product of (i) the count of veterans at that rating, drawn from VA administrative data; (ii) the veteran-specific median home value from the 2024 American Community Survey, adjusted to historical years by a national home-value deflator; (iii) the state-level effective property-tax rate from ACS Table S2506; and (iv) the savings implied by the state's exemption schedule, with assumed homeownership and take-up rates applied uniformly across states. The rule list is drawn from <https://www.veteransbenefitskb.com/state-property-tax-exemptions>, and special handling is implemented for Texas's step schedule, Colorado's partial exemption, Delaware's school-district-only credit, and income-limited programs in several states.
+
+We report three scenarios --- conservative, central, and aggressive --- that differ in assumed homeownership rate (0.65 / 0.75 / 0.82), exemption take-up rate (0.50 / 0.70 / 0.88), surviving-spouse uplift (1.00 / 1.10 / 1.20), and a home-value premium adjustment (0.75 / 0.90 / 1.10), and use the central estimate in all headline totals. We calibrate the scenarios against eight observed state-level benchmarks from comptroller and revenue-department tax-expenditure reports in Texas, California, Minnesota, Montana, and Vermont. Seven of the eight fall within the conservative--aggressive band. The central estimate rises from \$0.7 billion in 2015 to \$3.0 billion in 2025. Pre-2015 values are treated as missing.
+
+# Population and deflation
+
+Veteran population counts for 2000--2025 come from the VA's VetPop2023 model [@va2023vetpop], using its national estimates through 2023 and its model projections for 2024--2025. For 1962--1999, we use counts from the U.S. Census. All real series use the CPI-U annual-average index with 2025 as the base year.
+
+# Excluded categories
+
+Some spending could be considered for inclusion but is deliberately excluded. Examples include increased health spending related to an individual's military service that falls on Medicare. This is complicated because of sharing with VA-provided care, which typically does not integrate with Medicare-paid care. There are implicit subsidies through preferential hiring or contracting. There is also an implicit value of home-loan guarantees relative to what individuals would pay on the open market. Finally, prior-conflict veterans' compensation paid through Social Security disability survivor benefits and SSDI benefits paid because of conditions acquired during service are not included, as these data are not currently reported by SSA.
+
+# Glossary of terms
+
+@tbl-glossary briefly defines the acronyms, agencies, data sources, programs, and legislation referenced in the main text.
+
+::: {#tbl-glossary}
+| Term | Full name / type | Description |
+|:-----------------------|:-----------------------|:-----------------------|
+| **Agencies and organizations** |  |  |
+| VA | Department of Veterans Affairs | Cabinet-level federal department that provides health care, cash benefits, and burial services to eligible veterans and their families. |
+| VHA | Veterans Health Administration | VA component that operates the largest integrated health care system in the U.S., delivering care in VA facilities and purchasing care from community providers. |
+| VBA | Veterans Benefits Administration | VA component that administers disability compensation, pension, education, vocational rehabilitation, life insurance, and home loan guaranty programs. |
+| NCA | National Cemetery Administration | VA component that operates national veterans cemeteries and provides burial benefits and memorials. |
+| DoD | Department of Defense | Federal department responsible for the armed forces; it also pays military retirement and funds health care for military retirees and their families. |
+| CBO | Congressional Budget Office | Nonpartisan legislative-branch agency that produces budget projections and cost estimates for Congress. |
+| CRS | Congressional Research Service | Agency within the Library of Congress that provides policy and legal analysis to Congress; source of the historical VA budget authority series for 1962--2007. |
+| OMB | Office of Management and Budget | Agency in the Executive Office of the President that prepares the President's budget and publishes the Historical Tables of federal outlays. |
+| IVMF | Institute for Veterans and Military Families | Research institute at Syracuse University whose 2019 dashboard, with the National Association of State Directors of Veterans Affairs, compiled FY2018 state veterans-agency funding for all fifty states; used to measure 2018--2024 growth. |
+| Census Bureau | U.S. Census Bureau | Federal statistical agency; source of veteran population counts for 1962--1999. |
+| Costs of War Project | Research project | Project at Brown University's Watson Institute that estimates the human and budgetary costs of the post-9/11 wars, including future veterans' costs. |
+| **Data sources** |  |  |
+| VA Budget Submission | Annual VA budget request | VA's annual budget justification to Congress, which reports actual outlays for the prior fiscal year alongside requested amounts; source of VA outlays for 2008--2025. |
+| OMB Historical Tables | Federal budget tables | Annual tables of federal receipts and outlays released with the President's Budget; Table 11.3 provides military retirement outlays from 1940 onward. |
+| GDX | Geographic Distribution of VA Expenditures | Annual VA report of expenditures by state, county, and congressional district, broken out by program category. |
+| USAspending | Federal spending database | Treasury-run public database of federal awards by recipient; source of VA state home per diem payments by state. |
+| DaVINCI | DoD and VA Infrastructure for Clinical Intelligence | VA-hosted data warehouse that combines VA and DoD Military Health System records; used for spending on military retirees under age 65 and their dependents. |
+| DHP | Defense Health Program | DoD appropriation that funds the Military Health System, including military treatment facilities and TRICARE purchased care; used to scale retiree health spending in years without DaVINCI data. |
+| VetPop2023 | Veteran Population Projection Model, 2023 | VA's official model of veteran population estimates and projections, produced by the National Center for Veterans Analysis and Statistics; source of veteran counts for 2000--2025. |
+| CPI-U | Consumer Price Index for All Urban Consumers | Bureau of Labor Statistics price index used to deflate all series to 2025 dollars. |
+| Atlas of Military Compensation | CBO report (2024) | CBO report detailing the cash, noncash, and deferred components of compensation for active-duty service members; source of active-duty costs in the lifetime cost estimate. |
+| **Programs and benefits** |  |  |
+| Disability compensation | VBA program | Tax-free monthly payment to veterans with disabilities incurred or aggravated during military service (service-connected disabilities), rising with a VA disability rating from 10 to 100 percent. |
+| Presumptive condition | VA eligibility rule | A condition VA presumes to be service-connected for veterans with a qualifying exposure or period of service, so they need not prove that service caused it. |
+| Veterans pension | VBA program | Needs-based monthly payment to low-income wartime veterans who are age 65 or older or permanently and totally disabled. |
+| Post-9/11 GI Bill | VBA education program | Education benefit covering tuition, housing, and books for those who served on active duty after September 10, 2001; enacted in 2008, with payments beginning in August 2009. |
+| Home loan guaranty | VBA program | VA guarantee of part of a private mortgage to a veteran, allowing lenders to offer loans with no down payment or private mortgage insurance. |
+| Community Care | VHA program | VA payment to non-VA providers for care of eligible veterans; consolidated into the Veterans Community Care Program by the 2018 MISSION Act. |
+| Military retirement pay | DoD program | Defined-benefit annuity paid to service members who retire after 20 or more years of service (or for disability) and to eligible survivors; financed on an accrual basis through the Military Retirement Fund since FY1985. |
+| CHAMPUS | Civilian Health and Medical Program of the Uniformed Services | DoD program created in 1966 that paid civilian providers for the care of military dependents and retirees; replaced by TRICARE. |
+| TRICARE | DoD health program | DoD health care program for active-duty members, retirees, and their families, which replaced CHAMPUS and was phased in nationally during the mid-1990s. |
+| TFL | TRICARE For Life | Medicare wraparound coverage for Medicare-eligible uniformed-services retirees and their families, established by the FY2001 National Defense Authorization Act and begun in October 2001. |
+| MERHCF | Medicare-Eligible Retiree Health Care Fund | DoD accrual fund, operating since FY2003, that pays for the health care of Medicare-eligible military retirees, dependents, and survivors, including TRICARE For Life. |
+| State veterans agencies | State programs | State departments of veterans affairs that fund services such as state veterans homes, benefits counseling, and state grants; their scope varies widely across states. |
+| State home per diem | VA grant program | Daily payment from VA to states for each eligible veteran cared for in a state veterans home (nursing home, domiciliary, or adult day care); paid from VA medical care funds and therefore subtracted from state spending to avoid double counting. |
+| Disabled veteran property tax exemptions | State and local tax preferences | Exemptions that reduce or eliminate property taxes for veterans with service-connected disabilities, typically scaled by VA disability rating; every state and DC offers some form. |
+| **Legislation and policy** |  |  |
+| Agent Orange diabetes presumption | VA regulatory decision (2001) | The Agent Orange Act of 1991 directs VA to presume service connection for conditions that National Academy of Sciences reviews associate with herbicide exposure in Vietnam. Citing such a review, VA added type 2 diabetes to the list effective July 9, 2001, for veterans who served in the Republic of Vietnam between January 9, 1962 and May 7, 1975. VA projected more than 220,000 claims and about \$3.3 billion in benefit costs over 2001--2005, and the decision substantially increased disability compensation receipt among Vietnam-era veterans [@autor2016disability]. |
+| Post-9/11 GI Bill | Post-9/11 Veterans Educational Assistance Act of 2008 | Enacted June 30, 2008, as Title V of the Supplemental Appropriations Act, 2008 (P.L. 110-252), with benefits payable from August 1, 2009. It pays in-state tuition and fees at public institutions (up to a cap at private schools), a monthly housing allowance, and a books stipend to those with at least 90 days of active duty after September 10, 2001, with the benefit level scaled by length of service. Service members may transfer unused benefits to dependents, and the Harry W. Colmery Veterans Educational Assistance Act of 2017 (the "Forever GI Bill") removed the 15-year time limit for those leaving service after January 1, 2013. |
+| Choice Act | Veterans Access, Choice, and Accountability Act of 2014 | Signed August 7, 2014 (P.L. 113-146), after reports that VA facilities had concealed long appointment wait times. It created the temporary Veterans Choice Program, which let veterans see community providers if they could not get a VA appointment within 30 days or lived more than 40 miles from a VA medical facility. The act appropriated \$10 billion for a Veterans Choice Fund and \$5 billion to hire staff and improve VA facilities. The program was extended several times before the MISSION Act replaced it in 2019. |
+| MISSION Act | VA Maintaining Internal Systems and Strengthening Integrated Outside Networks Act of 2018 | Signed June 6, 2018 (P.L. 115-182). It consolidated the Choice Program and other community care authorities into the Veterans Community Care Program, launched June 6, 2019, with eligibility based on access standards: generally a 30-minute average drive or 20-day wait for primary and mental health care, and a 60-minute drive or 28-day wait for specialty care. It also extended the Program of Comprehensive Assistance for Family Caregivers, previously limited to post-9/11 veterans, to veterans of earlier eras in phases beginning in 2020. |
+| PACT Act | Sergeant First Class Heath Robinson Honoring our Promise to Address Comprehensive Toxics Act of 2022 | Signed August 10, 2022 (P.L. 117-168). It added more than 20 presumptive conditions for veterans exposed to burn pits and other airborne hazards during Gulf War and post-9/11 service, added hypertension and monoclonal gammopathy of undetermined significance to the Agent Orange presumptive list, and extended presumed herbicide exposure to additional locations such as Thailand, Laos, and Cambodia. It also extended enhanced VA health care eligibility for post-9/11 combat veterans from five to ten years after discharge. The act created the Cost of War Toxic Exposures Fund, which pays as mandatory spending the costs of toxic-exposure health care, claims processing, and research above their FY2021 level. |
+
+Glossary of acronyms, agencies, data sources, programs, and legislation referenced in the main text.
+:::
+
+# References {.unnumbered}
+
+::: {#refs}
+:::

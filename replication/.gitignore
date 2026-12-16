@@ -1,0 +1,22 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Quarto / LaTeX build output
+paper/*_files/
+paper/.quarto/
+paper/*.html
+paper/*.pdf
+paper/*.tex
+paper/*.log
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.spl
+paper/*.out
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,18 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# OS and editor files
+.DS_Store
+~$*
+
+# Quarto / LaTeX render output
+.quarto/
+paper/*_files/
+paper/*.tex
+paper/*.log
+paper/*.spl
+paper/*.html
+paper/*.pdf

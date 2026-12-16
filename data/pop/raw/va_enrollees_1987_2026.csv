@@ -1,0 +1,41 @@
+fiscal_year,va_enrolled_veterans,source,notes
+1987,2830502,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)","PRE-ENROLLMENT-SYSTEM PROXY: ""Total Veterans"" applications for medical care, not formal enrollees. The VA enrollment system did not exist until March 31 1999."
+1988,2885065,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1989,3310341,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1990,2990626,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1991,2933272,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1992,2986878,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1993,2956253,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1994,2932968,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1995,2667300,"VA Trend Report 1970-1995, Table 32 (https://www.va.gov/vetdata/docs/Trend_Report_1970_to_1995.pdf)",PRE-ENROLLMENT-SYSTEM PROXY: applications for medical care (Total Veterans column).
+1996,,,VA Health Care Eligibility Reform Act enacted Oct 1996; enrollment system not yet operational
+1997,,,Enrollment system in development
+1998,,,Enrollment system in development
+1999,,,Enrollment system became fully operational March 31 1999; VA permitted all veterans to enroll. CBO (2010) p.2. No published annual stock figure for this transitional year.
+2000,4941041,"CRS R43579 (Jun 2014); confirmed by CBO 2010 report (""4.9 million in 2000"")",Earliest CRS-reported annual enrollee figure
+2001,5124168,CRS R43579 Table 1 (Jun 2014),
+2002,6248949,CRS R43579 Table 1 (Jun 2014),
+2003,7186643,CRS R43579 Table 1 (Jun 2014),Suspension of new P8 enrollments begins
+2004,7419851,CRS R43579 Table 1 (Jun 2014),
+2005,7655562,CRS R43579 Table 1 (Jun 2014),
+2006,7872438,CRS R43579 Table 1 (Jun 2014),
+2007,7833445,CRS R43579 Table 1 (Jun 2014),
+2008,7834763,CRS R43579 Table 1 (Jun 2014),
+2009,8048560,CRS R43579 Table 1 (Jun 2014); CBO 2010 cites 8.0M,P8 income restriction eased June 2009
+2010,8343117,CRS R43579 Table 1 (Jun 2014),
+2011,8574198,CRS R43579 Table 1 (Jun 2014),
+2012,8762548,CRS R43579 Table 1 (Jun 2014),
+2013,8926546,CRS R43579 Table 1 (Jun 2014),
+2014,"9,078,615",VA budget request,Note inconsistencies between budget request years
+2015,"8,965,923",VA budget request,Note inconsistencies between budget request years
+2016,"9,046,663",VA budget request,Note inconsistencies between budget request years
+2017,"9,213,064",VA budget request,Note inconsistencies between budget request years
+2018,9178149,VA budget request,Note inconsistencies between budget request years
+2019,9243405,VA budget request,Note inconsistencies between budget request years
+2020,9190143,VA budget request,Note inconsistencies between budget request years
+2021,9210599,VA budget request,Note inconsistencies between budget request years
+2022,9185019,VA budget request,Note inconsistencies between budget request years
+2023,9062488,VA budget request,Note inconsistencies between budget request years
+2024,9048043,VA budget request,Note inconsistencies between budget request years
+2025,9219062,VA budget request,Note inconsistencies between budget request years
+2026,9302164,VA budget request,Note inconsistencies between budget request years

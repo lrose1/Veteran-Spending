@@ -1,0 +1,101 @@
+state,st,year,gross_m,net_m,perdiem_m,source_type,scope_comparable_ivmf2018,confidence
+Alabama,AL,2018,141.439651,NA,26.527283,IVMF dashboard (FY2018),TRUE,NA
+Alabama,AL,2024,170.14,118.07008599999999,52.069914,actual,TRUE,medium
+Alaska,AK,2018,57.8911,NA,0.910525,IVMF dashboard (FY2018),FALSE,NA
+Alaska,AK,2024,5.956002200279009,4.00312820027901,1.952874,actual,FALSE,high (agency only)
+Arizona,AZ,2018,41.2978,NA,21.265707,IVMF dashboard (FY2018),TRUE,NA
+Arizona,AZ,2024,67.9025,31.109252000000005,36.793248,actual,TRUE,high
+Arkansas,AR,2018,29.368054,NA,3.466817,IVMF dashboard (FY2018),TRUE,NA
+Arkansas,AR,2024,28.756,8.176375,20.579625,actual,TRUE,high
+California,CA,2018,426.822,NA,21.584526,IVMF dashboard (FY2018),TRUE,NA
+California,CA,2024,597.063,525.978515,71.084485,actual,TRUE,high
+Colorado,CO,2018,4.384884,NA,22.462895,IVMF dashboard (FY2018),FALSE,NA
+Colorado,CO,2024,62.97,26.963350999999996,36.006649,DVA: enacted appropriation; VCLCs: actual (preliminary),FALSE,medium
+Connecticut,CT,2018,23.088621,NA,3.79698,IVMF dashboard (FY2018),TRUE,NA
+Connecticut,CT,2024,26.426,13.571019999999999,12.85498,actual,TRUE,medium (appropriated funds only)
+Delaware,DE,2018,1.9647,NA,4.837089,IVMF dashboard (FY2018),FALSE,NA
+Delaware,DE,2024,20.747999999999998,14.283643999999997,6.464356,actual,FALSE,medium (figures extracted by automated reader; verify year column)
+Florida,FL,2018,112.715443,NA,43.50047,IVMF dashboard (FY2018),TRUE,NA
+Florida,FL,2024,162.768,75.028995,87.739005,actual,TRUE,high
+Georgia,GA,2018,40.882769,NA,7.130727,IVMF dashboard (FY2018),TRUE,NA
+Georgia,GA,2024,62.498000000000005,40.170494000000005,22.327506,actual,TRUE,high
+Hawaii,HI,2018,1.991572,NA,3.371288,IVMF dashboard (FY2018),TRUE,NA
+Hawaii,HI,2024,17.282493502535907,9.326106502535907,7.956387,actual,TRUE,medium-high (agency only)
+Idaho,ID,2018,34.0894,NA,14.31832,IVMF dashboard (FY2018),TRUE,NA
+Idaho,ID,2024,50.230000000000004,31.140492000000005,19.089508,actual,TRUE,medium
+Illinois,IL,2018,146.049,NA,20.881011,IVMF dashboard (FY2018),TRUE,NA
+Illinois,IL,2024,154.04899999999998,109.59183999999998,44.45716,actual,TRUE,high
+Indiana,IN,2018,6.083914,NA,3.721732,IVMF dashboard (FY2018),FALSE,NA
+Indiana,IN,2024,40.910999999999994,29.487344999999994,11.423655,actual,FALSE,high
+Iowa,IA,2018,117.286996,NA,17.614227,IVMF dashboard (FY2018),TRUE,NA
+Iowa,IA,2024,78.5,57.405680000000004,21.09432,IVH actual; IDVA appropriations,TRUE,medium-high
+Kansas,KS,2018,25.954904,NA,8.238054,IVMF dashboard (FY2018),TRUE,NA
+Kansas,KS,2024,38.392,24.553755000000002,13.838245,actual,TRUE,high
+Kentucky,KY,2018,104.7747,NA,9.724175,IVMF dashboard (FY2018),TRUE,NA
+Kentucky,KY,2024,102.712,71.640423,31.071577,actual,TRUE,high
+Louisiana,LA,2018,70.912036,NA,22.661754,IVMF dashboard (FY2018),TRUE,NA
+Louisiana,LA,2024,85.992,32.17078000000001,53.82122,actual,TRUE,high
+Maine,ME,2018,208.686731,NA,23.927125,IVMF dashboard (FY2018),FALSE,NA
+Maine,ME,2024,123.93100000000001,91.14665400000001,32.784346,MVH audited actual; BMVS not yet found,FALSE,low (agency missing)
+Maryland,MD,2018,31.114927,NA,1.501263,IVMF dashboard (FY2018),TRUE,NA
+Maryland,MD,2024,60.81699999999999,47.64142,13.17558,actual,TRUE,high
+Massachusetts,MA,2018,92.455352,NA,10.973962,IVMF dashboard (FY2018),TRUE,NA
+Massachusetts,MA,2024,175.474,158.853984,16.620016,actual (budgetary funds expended),TRUE,high
+Michigan,MI,2018,93.395,NA,16.824834,IVMF dashboard (FY2018),TRUE,NA
+Michigan,MI,2024,106.245,50.039832000000004,56.205168,enacted appropriation (as of 2/7/24),TRUE,"medium (appropriation, not actual; fund split approximate)"
+Minnesota,MN,2018,134.436,NA,25.732015,IVMF dashboard (FY2018),TRUE,NA
+Minnesota,MN,2024,215.167,169.158717,46.008283,actual,TRUE,high
+Mississippi,MS,2018,5.75134,NA,19.62534,IVMF dashboard (FY2018),FALSE,NA
+Mississippi,MS,2024,73.44700000000002,34.112566000000015,39.334434,actual,FALSE,medium-high
+Missouri,MO,2018,134.023962,NA,52.371755,IVMF dashboard (FY2018),TRUE,NA
+Missouri,MO,2024,126.60799999999999,57.41658299999999,69.191417,actual,TRUE,high
+Montana,MT,2018,1.894153,NA,2.247557,IVMF dashboard (FY2018),TRUE,NA
+Montana,MT,2024,27.121079742337265,14.437807742337265,12.683272,base budget (FY2025) used as proxy,TRUE,low-medium (agency only; FY2025 base)
+Nebraska,NE,2018,4.276962,NA,13.820293,IVMF dashboard (FY2018),FALSE,NA
+Nebraska,NE,2024,87.94456900000003,59.837252000000035,28.107317,actual (NDVA FY24 annual report),FALSE,medium-high (agency total incl. homes; fund split from annual report)
+Nevada,NV,2018,34.487095,NA,3.715935,IVMF dashboard (FY2018),TRUE,NA
+Nevada,NV,2024,46.05,14.124960999999995,31.925039,actual (per legislative exhibit),TRUE,medium
+New Hampshire,NH,2018,0.672607,NA,2.404946,IVMF dashboard (FY2018),FALSE,NA
+New Hampshire,NH,2024,34.216,25.627477,8.588523,actual (from budget hearing chart; year mapping inferred),FALSE,medium-low
+New Jersey,NJ,2018,85.392,NA,28.914024,IVMF dashboard (FY2018),TRUE,NA
+New Jersey,NJ,2024,135.023,98.124568,36.898432,actual (expended),TRUE,high
+New Mexico,NM,2018,3.7954,NA,4.038997,IVMF dashboard (FY2018),TRUE,NA
+New Mexico,NM,2024,19.314370422694495,12.902070422694495,6.4123,operating budget (DVS),TRUE,medium (agency); home not measured
+New York,NY,2018,20.445,NA,34.479897,IVMF dashboard (FY2018),TRUE,NA
+New York,NY,2024,208.92288995642144,115.11716995642145,93.80572,available appropriations (DVS),TRUE,medium (agency only; appropriations)
+North Carolina,NC,2018,60.036951,NA,9.311216,IVMF dashboard (FY2018),TRUE,NA
+North Carolina,NC,2024,103.488,85.485923,18.002077,certified budget (requirements),TRUE,medium (budget not actual)
+North Dakota,ND,2018,3.246733,NA,3.475735,IVMF dashboard (FY2018),FALSE,NA
+North Dakota,ND,2024,16.991999999999997,10.787521999999997,6.204478,"biennial legislative appropriation, annualized",FALSE,medium (annualized appropriation)
+Ohio,OH,2018,90.240703,NA,18.636009,IVMF dashboard (FY2018),TRUE,NA
+Ohio,OH,2024,82.319,61.091678,21.227322,actual,TRUE,high
+Oklahoma,OK,2018,32.356959,NA,37.102205,IVMF dashboard (FY2018),FALSE,NA
+Oklahoma,OK,2024,167.88000000000002,56.125074000000026,111.754926,budgeted (Budget Performance Review),FALSE,medium (budgeted)
+Oregon,OR,2018,524.549724,NA,2.602996,IVMF dashboard (FY2018),FALSE,NA
+Oregon,OR,2024,89.029,54.110738,34.918262,"legislatively approved budget, annualized; excludes nonlimited Other Funds (home loan program)",FALSE,medium (limited Other Funds also include some loan-program administration)
+Pennsylvania,PA,2018,230.538,NA,41.450424,IVMF dashboard (FY2018),TRUE,NA
+Pennsylvania,PA,2024,281.99799999999993,210.75589599999995,71.242104,actual,TRUE,high
+Rhode Island,RI,2018,33.9,NA,9.3643439999999991,IVMF dashboard (FY2018),TRUE,NA
+Rhode Island,RI,2024,53,40.528724,12.471276,enacted budget proxy,TRUE,low (wrong year; secondary source)
+South Carolina,SC,2018,1.70309,NA,13.760782,IVMF dashboard (FY2018),FALSE,NA
+South Carolina,SC,2024,105.66199999999999,55.882330999999994,49.779669,actual (accountability report),FALSE,medium-low
+South Dakota,SD,2018,11.98534,NA,2.837409,IVMF dashboard (FY2018),TRUE,NA
+South Dakota,SD,2024,15.450000000000001,8.415761,7.034239,actual,TRUE,high
+Tennessee,TN,2018,7.9834,NA,13.210713,IVMF dashboard (FY2018),TRUE,NA
+Tennessee,TN,2024,93.804,43.356453,50.447547,actual,TRUE,high (agency); homes off-budget
+Texas,TX,2018,41.90787,NA,50.308161,IVMF dashboard (FY2018),FALSE,NA
+Texas,TX,2024,257.8,131.65960900000002,126.140391,estimated/budgeted,FALSE,medium
+Utah,UT,2018,46.1089,NA,23.036757,IVMF dashboard (FY2018),TRUE,NA
+Utah,UT,2024,58.897,5.392569999999999,53.50443,actual,TRUE,high
+Vermont,VT,2018,1.039734,NA,5.590076,IVMF dashboard (FY2018),FALSE,NA
+Vermont,VT,2024,24.167,16.474499,7.692501,appropriation,FALSE,medium
+Virginia,VA,2018,87.765658,NA,14.427527,IVMF dashboard (FY2018),TRUE,NA
+Virginia,VA,2024,138.1,103.438581,34.661419,"final appropriation (Ch. 1, 2024 HB29 enrolled)",TRUE,medium (appropriation)
+Washington,WA,2018,159.591,NA,7.299222,IVMF dashboard (FY2018),TRUE,NA
+Washington,WA,2024,123.886,52.885688,71.000312,"estimated biennial expenditures, annualized",TRUE,medium (annualized biennial estimate)
+West Virginia,WV,2018,10.554688,NA,2.966688,IVMF dashboard (FY2018),FALSE,NA
+West Virginia,WV,2024,25.935,17.849618,8.085382,actual FY2023 proxy,FALSE,medium-low (FY2023 proxy)
+Wisconsin,WI,2018,141.1951,NA,30.920038,IVMF dashboard (FY2018),TRUE,NA
+Wisconsin,WI,2024,125.574,84.017111,41.556889,actual (prior-year total in 2025-27 agency budget request),TRUE,medium-high (total); fund split approximate
+Wyoming,WY,2018,3.052969,NA,0.089401,IVMF dashboard (FY2018),TRUE,NA
+Wyoming,WY,2024,4.892656215365459,3.580129215365459,1.312527,"biennial appropriation (2022 SF0001), annualized",TRUE,medium (appropriation; home excluded)

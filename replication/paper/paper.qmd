@@ -1,0 +1,196 @@
+---
+title: "How Much Is Spent on Veterans in the United States?"
+author:
+  - name:
+      given: "Liam"
+      family: "Rose"
+    email: "liamrose@stanford.edu"
+    corresponding: true
+    affiliations:
+      - ref: aff-a
+      - ref: aff-b
+affiliations:
+  - id: aff-a
+    name: "Department of Veterans Affairs"
+    department: "Health Economics Resource Center"
+    city: "Menlo Park, CA"
+    country: "USA"
+  - id: aff-b
+    name: "Stanford University"
+    department: "Department of Surgery"
+    city: "Stanford, CA"
+    country: "USA"
+date: today
+abstract: | 
+  `r source("R/setup.R", local = knitr::knit_global()); ""`Despite prominence in national policy debates about U.S. public spending, little is known about total government expenditure on veterans. Discussion typically focuses on the spending and efficacy of the Department of Veterans Affairs, yet substantial government spending flows through other channels. We assemble a long-run series of federal spending on veterans from both the VA and the Department of Defense from 1962 to `r ref_year` and supplement it recent state spending that is typically omitted from veteran spending totals. In `r ref_year`, federal and state spending on veterans reached `r abs_total_b`, or about `r abs_pervet` per veteran. Real federal spending grew `r fmt_pct(g_7500_tot, 0)` between 1975 and 2000 and `r fmt_pct(g_0025_tot, 0)` between 2000 and `r ref_year`.
+keywords:
+  - public expenditure
+  - veterans
+  - military retirement
+  - fiscal projection
+format:
+  elsevier-pdf:
+    keep-tex: true
+    journal:
+      formatting: review
+      model: 3p
+      layout: onecolumn
+      cite-style: authoryear
+      include-in-header: 
+        text: |
+          \newpageafter{author}
+    
+bibliography: references.bib
+csl: https://www.zotero.org/styles/elsevier-harvard
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r setup}
+#| include: false
+# All computation lives in R/setup.R (sources R/analysis.R and
+# builds the inline numbers). It is normally already sourced by the first
+# inline expression in the YAML abstract; this is a fallback.
+if (!exists("SETUP_EL_RR2_DONE")) source("R/setup.R", local = knitr::knit_global())
+```
+
+**Highlights**
+
+- A new 1962--`r ref_year` series of federal spending on veterans, plus recent state spending.
+- More than one-fifth of spending comes from outside the Department of Veterans Affairs.
+- Total U.S. taxpayer spending on veterans reached `r hl_total_b` in `r ref_year` (`r abs_pervet` per veteran).
+
+**JEL classification:** H56, H51, H55, I18, J18
+
+# Introduction
+
+The size and effectiveness of the U.S. Department of Veterans Affairs (VA) budget is a perennial topic in public finance debate [@chan2021soldiering; @greenberg2023runaway]. Real VA spending has risen markedly since 2000 and risen by two-thirds since 2017 -- the latest stage in a long pattern in which Congress periodically broadens eligibility in response to new claimant cohorts, including the 2001 Agent Orange diabetes presumption, the 2014 Choice Act, the 2018 MISSION Act, and the 2022 PACT Act [@crs2024appropriations].
+
+Yet other streams of public spending on veterans operate alongside the VA and predate it. The Department of Defense runs its own systems of military retirement pay (unified across services in the late 1940s [@crs2024retirement]) and retiree health care (CHAMPUS in 1966, TRICARE in 1995, and TRICARE for Life integrating with Medicare in 2001). Separately, states have supported veterans since the Civil War with veteran homes and tax preferences.
+
+Because these services are run by different agencies and levels of government, no single budget reports total spending on veterans. Policy discussion therefore centers on the VA budget, and public support for spending on veterans remains high even as the proportion of the population that are veterans dwindles [@yougov2026spending; @pew2023changing]. Yet services and programs provided to veterans do not necessarily work together, and focus on VA budgets alone understates both what veterans receive and the long-run fiscal cost of military service. To our knowledge, no published estimate aggregates these various streams. This paper assembles an annual series of federal spending on veterans through the VA and DoD from 1962 to `r ref_year`, supplements it with estimates of state spending for the recent years in which those data are available, and uses them to revisit basic questions about the level, growth, and projected trajectory of veteran spending in the United States.
+
+We document three main facts. First, in `r ref_year` federal and state spending on veterans reached `r fmt_b(ref_total_nom)`, or `r fmt_dol(round(ref_pervet_nom, -1))` per veteran. Second, real federal spending has grown at `r fmt_pct(g_2017, 2)` per year since 2017, and VA spending alone ran `r fmt_pct(cbo_overshoot_h, 0)` above the level CBO's most aggressive 2018 scenario (`r fmt_pct(0.038, 1)` real annual) would have implied by `r ref_year`. Third, we show that while non-VA spending accounts for `r fmt_pct(share_nonva, 0)` of total spending on veterans, recent growth has been driven by the expansion of VA budgets. Finally, we use per-veteran spending to construct a stylized projection of the expected lifetime taxpayer cost per new service member. We find an estimated spend of `r paste0("\\$", formatC(lifecost_central, format = "f", digits = 2), "M")` per individual (`r paste0("\\$", formatC(lifecost_low, format = "f", digits = 2), "M")`--`r paste0("\\$", formatC(lifecost_high, format = "f", digits = 2), "M")` across plausible real cost growth scenarios).
+
+A small but growing literature documents the rising long-term cost of veterans' care, almost all of it focused on a single conflict cohort or on the VA budget. @edwards2014 attributes historical VA spending to the wars in which veterans served and finds that benefits to veterans and their dependents make up one-third to one-half of the present value of U.S. war costs. @stiglitz2008 drew early attention to the post-9/11 liability; subsequent Costs of War Project updates [@bilmes2011; @bilmes2013; @bilmes2021] put the cumulative cost of caring for post-9/11 veterans through 2050 at \$2.2--2.5 trillion, most not yet spent, and @crawford2021 places the budgetary cost of the post-9/11 wars at \$8 trillion through FY2022 [see also @geiling2012]. A related strand examines how the federal budget records these commitments. Military retirement pensions are accrued as service members earn them, but nearly all veterans' benefits are recorded only when paid [@cbo2019accrual], and @woodward2026accrual estimates what future VA benefits would add to the current cost of military personnel under accrual accounting. Within VA, @gujral2026disability characterize the rapid growth in VA disability receipt since 2010. Recent policy analyses document the post-PACT Act acceleration in disability receipt [@cbo2023va; @aei2025va; @pgpf2025veterans]. These studies cover VA benefits or a single cohort, and most project future liabilities. We instead measure realized annual federal spending through both VA and DoD over six decades, and add state spending for the most recent decade.
+
+# Data and aggregation {#sec-data}
+
+We construct an annual series of federal spending on veterans for 1962--`r ref_year` from three streams: VA spending, DoD military retirement, and DoD retiree health. Because state spending can be measured only for recent years, we construct it as a separate series for 2015--`r ref_year`. All long-run figures and growth rates use the federal series alone, while state spending enters only the `r ref_year` totals and breakdown. All amounts are deflated to `r CPI_BASE_YEAR` dollars with the CPI-U. We include spending on veterans, dependents, and survivors.[^vet] Full construction rules, source information, imputation procedures, property tax estimates, and the categories we deliberately exclude (military service health costs falling on Medicare, hiring and contracting preferences, the implicit subsidy in home loan guarantees, and social security benefits) are given in the Online Supplement, along with data resources used in this analysis. Table S1 describes the specific sources and accounting features of the series. Additional explanations for agencies, data sources, programs, and legislation referenced in the text are located in Table S2.
+
+[^vet]: Most agencies define "veteran" by the VA definition, as "a person who served in the active military, naval, air, or space service and who was discharged or released under conditions other than dishonorable." The duration of service typically needs to be the lesser of the full period the individual was ordered to active duty or 24 months, but there are exceptions. A full definition is available at https://www.congress.gov/crs-product/R47299.  
+
+For VA spending, we split total spending into three categories: (i) VA health (VHA), which captures all spending administered by the Veterans Health Administration including direct VA care, the Community Care program, medical research, and capital; (ii) VA benefits, which captures the cash transfer programs administered by the Veterans Benefits Administration, disability compensation and pension, education, vocational rehabilitation, life insurance, and home loan administration; and (iii) VA other, computed as the residual between the total VA budget and the sum of (i) and (ii), which captures the National Cemetery Administration, departmental administration, the Office of Inspector General, and other smaller line items.
+
+For recent years (2008--), totals come from the annual VA Budget Submission. Older data have conflicting values depending on the source, with differences arising from accounting for timing of appropriations and outlays. For 1962--2007 we use the Congressional Research Service historical total [@panangala2013va]. This series does not include the breakdown of spending, so in every year we apply the health, benefits, and other shares from the Office of Management and Budget (OMB) Historical Tables scaled to that total [@omb_histtables]. Figure S1 shows that the alternative sources such as VA's Geographic Distribution of VA Expenditures (GDX) give similar totals and health shares.
+
+DoD retiree health covers the military retiree population, including dependents and survivors.[^1] The costs come from the VA--DoD DaVINCI system and the Defense Health Program appropriation for individuals under age 65. Because the DaVINCI data give actual costs, these are preferred for available years (2005--2021) and the latter is scaled for other years. For over 65s, actual Medicare-Eligible Retiree Health Care Fund outlays are used when possible. DoD military retirement is from OMB Historical Table 11.3, excluding retiree health [@omb_histtables].
+
+[^1]: Retiring from the U.S. military differs from standard military discharge in that it generally requires at least 20 years of service, although in some circumstances individuals may retire early with medical retirement.
+
+State spending, which we construct only for recent years, combines two parts. The first is spending by state veterans agencies compiled from FY2024 budget documents for all fifty states. We extend this back to 2018 using an FY18 compilation by the @ivmf2019, and interpolate between those years. The second part is disabled veteran property tax exemptions, estimated bottom up for 2015--2025 under several assumptions and calibrated against eight state tax expenditure benchmarks. Veteran population is from the VA's VetPop2023 model for 2000--2025 (national estimates through 2023 and model projections for 2024--2025) and the U.S. Census for 1962--1999 [@va2023vetpop].
+
+# Results {#sec-results}
+
+## Level and per veteran trend
+
+```{r}
+#| label: fig-totals
+#| fig-cap: "Panel (a): federal spending on veterans (left axis) and federal spending per veteran (right axis), inflation-adjusted to 2025 dollars (CPI-U); federal spending is the sum of VA, DoD military retirement, and DoD retiree health. State spending, which can be measured only from 2015, is excluded. Panel (b): the U.S. veteran population by year, from the U.S. Census for 1962--1999 and the VA VetPop2023 model for 2000--2025."
+#| fig-width: 9
+#| fig-height: 8
+print(fig1_fed_2p)
+```
+
+Figure [-@fig-totals] shows real federal spending on veterans and real federal spending per veteran from 1962 to `r ref_year`. Both series rise over the full period, but with three distinct growth regimes: a roughly flat period from the mid-1970s through the late 1990s, a sharp acceleration following the post-2001 deployments, and a further acceleration after the implementation of the PACT Act in 2022. The veteran population rose through the 1980s to a peak of approximately 30.7 million around 1990, then declined to `r formatC(ref_vet_pop / 1e6, format = "f", digits = 1)` million in `r ref_year` (from approximately `r formatC(vet_pop_1975 / 1e6, format = "f", digits = 1)` million in 1975). Measured from 1975, real federal spending per veteran has risen even faster than the total: from `r fmt_dol(round(pv_1975, -1))` in 1975 (in 2025 dollars) to `r fmt_dol(round(ref_pervet_fed_real, -1))` in `r ref_year`, a `r pv_word` increase.
+
+Spending growth has accelerated rapidly since 2000. Real federal spending rose at an annualized rate of `r fmt_pct(g_7500_ann)` over 1975--2000 and `r fmt_pct(g_0025_ann)` over 2000--`r ref_year`, meaning that cumulative real growth was `r fmt_pct(g_7500_tot, 0)` in the first 25-year window against `r fmt_pct(g_0025_tot, 0)` in the second. Since 2017, annualized real growth has been `r fmt_pct(g_2017, 2)`. Growth since 2000 and since 2017 exceeds real GDP growth over the same periods.[^state1] 
+
+[^state1]: Over `r AGENCY_FIRST_YEAR`--`r STATE_LAST_YEAR`, when both state components can be measured, adding state spending would increase annualized real growth by `r formatC(100 * max(abs(tblA_state$all - tblA_state$fed)), format = 'f', digits = 2)` percentage points.
+
+## Composition
+
+```{r}
+#| label: fig-area
+#| fig-cap: "Real federal spending on veterans by component, 1962--2025 (2025 dollars). *VA health* is VHA spending, *VA benefits* is direct payments to veterans, dependents, survivors by VA, *VA other* is other spending by VA. *DoD retirement* is payments to military retirees and survivors, *DoD retiree health* is spending on provided and purchased health care for military retirees and dependents. State spending is excluded."
+#| fig-width: 9
+#| fig-height: 5.5
+print(fig2_fed)
+```
+
+```{r}
+#| label: fig-breakdown
+#| fig-cap: !expr paste0("Federal and state spending breakdown for ", breakdown_year, ". Bars show absolute spending in nominal billions and the share of the total. *State spending* is spending by state veterans agencies and the value of disabled veteran property tax exemptions.")
+#| fig-width: 9
+#| fig-height: 4.5
+print(fig3)
+```
+
+Figure [-@fig-area] shows the composition of real federal spending on veterans over time, and Figure [-@fig-breakdown] presents the most recent complete year (`r breakdown_year`) as a static breakdown that also includes state spending. VA benefits is the single largest component, accounting for `r fmt_pct(ref_vba_cp / ref_total_nom)` of total spending in `r ref_year` -- exceeding VHA health spending (`r fmt_pct(ref_vha / ref_total_nom)`). DoD retirement remains the third largest component at roughly `r fmt_pct(ref_dod_out / ref_total_nom)` of total spending; DoD retiree health and state spending together account for about `r fmt_pct(share_dodh_state, 0)`. State spending alone is `r fmt_b(ref_state)`, or `r fmt_pct(share_state)` of the `r ref_year` total. 
+
+We note that VA benefits were the largest component of veteran spending in the 1970s, during a period in which remaining WWI veterans were elderly and WWII veterans entered their 50s and 60s. As the Vietnam conflict veterans entered the same age cohort in the 2010s, VA benefits once again became the largest category. However, this may also be driven by higher rates of disability receipt among younger veterans [@gujral2026disability].
+
+## Comparison with prior projections
+
+```{r}
+#| label: fig-projection
+#| fig-cap: "Actual real VA spending against contemporaneous CBO projection vintages. CBO 2007 baseline approximated from the stated growth rules in CBO's January 2007 outlook (approximately 4% nominal annual). CBO 2018 scenarios from Pub. 54881, anchored at the actual 2017 value."
+#| fig-width: 9
+#| fig-height: 5
+print(fig4)
+```
+
+Figure [-@fig-projection] benchmarks the realized path of real VA spending against two earlier CBO vintages. The CBO 2007 baseline projected approximately 4% nominal annual growth (about 1.5% real, given expected inflation) through 2017, but the realized real growth rate over that window was higher. The CBO 2018 projection [@cbo2018] offered three scenarios -- baseline (1.6% real annual), middle (2.6%), and high (3.8%) -- anchored at the contemporaneous 2017 level. Actual real VA growth from 2017 to `r last_va_year` was `r fmt_pct(va_growth_2017_h, 2)`, well above the high scenario. By `r ref_year`, realized real VA spending exceeded the high scenario projection by approximately `r fmt_pct(cbo_overshoot_h, 0)`. In line with Figure [-@fig-area], recent growth after the PACT Act and the continued increase in disability spending likely contribute to this underestimate.   
+
+## Decomposition of recent growth
+
+```{r}
+#| label: fig-growth
+#| fig-cap: "Year-over-year real growth in spending on veterans, 1981--2025, decomposed by federal component. Black dots are the total real growth rate of the five-component series (VA health, VA benefits, VA other, DoD retirement, DoD retiree health). Bars sum to the dots. As in Figures [-@fig-totals] and [-@fig-area], state spending is excluded. Panels group years into periods that begin at major legislative and policy changes; see the Online Supplement for descriptions of each."
+#| fig-width: 9
+#| fig-height: 5
+print(fig5)
+```
+
+Figure [-@fig-growth] decomposes year-over-year real growth into contributions from each federal component. We split this into periods based on major policy changes and events, and two patterns emerge. First, growth from 2001-2009 is driven by growth in VA health spending, while post-2010 growth is heavily driven by VA benefits. In the early 2000s, VA was still growing into its role as an integrated health system with comprehensive inpatient and outpatient services, a transformation that began in the mid-1990s [@iglehart1996reform]. After 2009, the influx of veterans that enlisted after 9/11 becomes more apparent, with the spending trends consistent with rising disability award rates, expanded presumptive-condition lists, and growing average compensation [@coile2015veterans]. The 2010 and 2022--2025 spikes also correspond to legislative expansions in the form of the post-9/11 GI Bill rollout in 2009--10 and the PACT Act in 2022.[^pact] Finally, we note the PACT Act has also been associated with significant VA health spending [@crs2024appropriations; @aei2025va].
+
+[^pact]: The post-9/11 GI Bill expanded education benefits to veterans who served after September 11, 2001. The PACT Act significantly expanded eligibility for health care and benefits for veterans exposed to toxic substances during military service. See the supplement for a brief summary of all legislation and policy changes discussed.
+
+# Lifetime taxpayer cost per new service member {#sec-lifecost}
+
+```{r}
+#| label: fig-lifecost
+#| fig-cap: !expr paste0("Expected present value of lifetime taxpayer cost per new service member (2025 dollars). Central line uses 1.5% annual real growth in per veteran cost with low (0%) and high (3.5%) bounds. Calculation weights an 82%/18% split between non-retirement (5 years active, ", PATHWAY_NONRET$T_v, " years veteran) and retirement (20 years active, ", PATHWAY_RETIRE$T_v, " years veteran) pathways. Per veteran annual cost anchored at $", formatC(per_vet_k, format = "f", digits = 1), "k in ", RECRUIT_REF_YEAR, ". Active duty costs from CBO (2024) Atlas of Military Compensation, net of deferred compensation.")
+#| fig-width: 9
+#| fig-height: 5
+print(fig6)
+```
+
+We use the `r ref_year` per veteran cost, including state spending, of `r paste0("\\$", formatC(per_vet_k, format = "f", digits = 1), "k")` to compute a rough estimate of the expected present value of taxpayer cost for a new service member. Two stylized career pathways are weighted by their approximate population shares: a non-retirement pathway (`r fmt_pct(PATHWAY_NONRET$share, 0)`, five years of active duty followed by `r PATHWAY_NONRET$T_v` years as a veteran) and a retirement pathway (`r fmt_pct(PATHWAY_RETIRE$share, 0)`, twenty years active followed by `r PATHWAY_RETIRE$T_v` years as a veteran). The active duty costs are taken from CBO's 2024 *Atlas of Military Compensation* [@cbo2024atlas] and adjusted to exclude deferred compensation, which is captured separately in the veteran stream and would otherwise be double counted. The institutional details of accrual-based DoD retirement budgeting are described in @crs2024retirement and @crs2024defprimer; the broader economics of military compensation and the all-volunteer force are reviewed in @asch2001allvol and @asch2007manpower.
+
+At a 3% real discount rate, the expected present value of lifetime cost per recruit is `r paste0("\\$", formatC(lifecost_central, format = "f", digits = 2), "M")` under our central assumption of 1.5% real annual growth in per veteran cost. The corresponding low and high bounds are `r paste0("\\$", formatC(lifecost_low, format = "f", digits = 2), "M")` (no growth in per veteran cost) and `r paste0("\\$", formatC(lifecost_high, format = "f", digits = 2), "M")` (3.5% growth). Figure [-@fig-lifecost] traces these bounds across plausible discount rates.
+
+Of this total, about `r fmt_k(lifecost_active_c * 1000, 10)` is active duty compensation and `r fmt_k(lifecost_vet_c * 1000, 10)` is spending after separation. The post-separation portion is higher than related estimates. @bilmes2021 projects \$2.2--2.5 trillion (FY2020 dollars) in VA disability, health, and administrative costs plus Social Security Disability Insurance for post-9/11 veterans over 2001--2050, or roughly `r fmt_k_range(bilmes_base, 10)` per veteran in `r CPI_BASE_YEAR` dollars.[^2] @woodward2026accrual follows the roughly 150,000 active-duty members entering in 2026 for 100 years, using age-specific VA use rates, Treasury discount rates, and current VA policy in a more detailed model than what is presented here. The cohort's discounted VA disability and health costs total \$87.6 billion, or roughly `r fmt_k(mean(woodward_per_entrant), 50)` per entrant.[^3] These estimates exclude DoD retirement, retiree health care, and state spending, which together make up about 22% of our total.
+
+[^2]: Dividing by the 4.59 million service members discharged from 2001 to 2021 gives `r fmt_k_range(bilmes_disch_fy20)` per veteran in FY2020 dollars. The totals in @bilmes2021 are cumulative totals in FY2020 dollars ending in 2050, when many post-9/11 veterans will still be receiving benefits.
+
+[^3]: Our calculation based on author figures, calculated by dividing the reported cohort total by its approximately 150,000 entrants. In the @woodward2026accrual model, adding VA deferred compensation to DoD's existing accruals for retirement pay and retiree health care brings deferred compensation for a junior enlisted member to about \$113k per year. If we spread our post-separation cost over the same discounted years of service, our calculation yields about \$133k per year, or \$96k with no real growth in per-veteran cost.
+
+# Conclusion {#sec-conclusion}
+
+This paper assembles a long-run series of federal spending on veterans, combining VA spending with DoD military retirement and retiree health, and supplements it with estimates of state spending for recent years. While this dataset has limitations -- namely, state spending can be measured only since 2015 and DoD retiree health spending has data gaps -- it is to our knowledge the most comprehensive aggregation of spending on veterans. The resulting `r ref_year` figure of `r fmt_b(ref_total_nom)` (`r fmt_dol(round(ref_pervet_nom, -1))` per veteran) is substantially larger than VA spending alone, underscoring that policy discussion of veterans should look beyond the VA.
+
+There is a burgeoning literature examining both the causes [@bruhn2024combat] and effects of this spending [@autor2016disability; @autor2011battle; @duggan2010federal; @coile2015veterans]. However, this paper does not delve into the effectiveness of spending for several reasons. First, spending is spread widely across different types of programs, making it difficult to understand the marginal dollar of spending when viewed in aggregate. Second, the spending is targeted at a multitude of different groups. Individuals may be eligible for multiple benefits or none at all. Highlighting this, VA's health programs serve only about one third of veterans in a typical year, with budget resources currently unavailable to serve the entire veteran population.
+
+Finally, veterans are far from a homogeneous population. The simultaneous decline in the veteran population and rise in per-veteran spending shown here reflects substantial changes in the composition of the veteran population that we do not analyze directly. The cohort mix has shifted from a Vietnam-era majority in the 1990s and 2000s to a Gulf War / post-9/11 majority by the late 2010s [@vespa2020veterans; @pew2023changing]. The share of women veterans has grown sharply [@va2023vetpop] and the median age has risen, though it is expected to fall again as older cohorts pass [@census2023aging; @amaral2018demographics]. There are significant differences in backgrounds and education of officers and enlisted individuals. Post-9/11 veterans exhibit notably higher rates of service-connected disability (approximately 41% versus 25% across all eras), with several reasons speculated [@geiling2012; @pgpf2025veterans]. While there is an emerging literature on the effectiveness of some programs on some populations, much of this spending remains understudied and should be the focus of additional work as spending on veterans continues to grow.
+
+# Acknowledgements
+
+We thank Ryan Hobib for excellent research assistance. The content is solely the responsibility of the authors. All errors are our own. The views expressed in this article are those of the authors and do not necessarily reflect the position or policy of the Department of Veterans Affairs or the United States government.
+
+# References {.unnumbered}
+
+::: {#refs}
+:::
