@@ -1,6 +1,6 @@
 # How Much Is Spent on Veterans in the United States? — Replication files
 
-Code and data for Rose, "How Much Is Spent on Veterans in the United States?"
+Code and data for "How Much Is Spent on Veterans in the United States?"
 (*Economics Letters*, forthcoming). The files rebuild the annual 1962–2025 series of
 U.S. spending on veterans (VA, DoD military retirement and retiree health care, and
 state spending) and render the paper and Online Supplement.
@@ -69,6 +69,4 @@ Full construction details are in the Online Supplement.
 ## Notes
 
 - `code/va/usa_spend_scrape.R` queries the USAspending API and is skipped by
-  `run_all.R`; its output is included in `data/va/intermediate/`.
-- All dollar series in the paper are deflated to 2025 dollars with the CPI-U
-  (values are in `paper/R/analysis.R`).
+  `run_all.R`. Data that are output are included in `data/va/intermediate/`.
